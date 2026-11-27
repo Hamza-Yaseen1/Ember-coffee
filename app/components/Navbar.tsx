@@ -58,16 +58,6 @@ export default function Navbar() {
     {open ? <X /> : <Menu />}
   </button>
 </div>
-
-        <button
-          className="md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-        >
-          {open ? <X /> : <Menu />}
-        </button>
       </nav>
 
       {open && (

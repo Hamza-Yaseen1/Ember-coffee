@@ -72,11 +72,11 @@ export default function CoffeeHero() {
 
       if (!canvas || !container || !textContainer) return;
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setLoading(false);
-        return;
-      }
+      const media = gsap.matchMedia();
 
+      media.add(
+        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+        () => {
       const ctx = canvas.getContext("2d", { alpha: false });
 
       if (!ctx) {
@@ -92,9 +92,7 @@ export default function CoffeeHero() {
       const overlays = [progress, hint].filter(
         (element): element is HTMLDivElement => element !== null
       );
-      const frameFolder = window.matchMedia("(max-width: 767px)").matches
-        ? FRAME_FOLDERS.mobile
-        : FRAME_FOLDERS.desktop;
+      const frameFolder = FRAME_FOLDERS.desktop;
       const images: Array<HTMLImageElement | null> = Array(FRAME_COUNT).fill(
         null
       );
@@ -431,23 +429,31 @@ export default function CoffeeHero() {
         void loadBackgroundFrames();
       })();
 
-      return () => {
-        active = false;
+        return () => {
+          active = false;
 
-        if (rafId) window.cancelAnimationFrame(rafId);
+          if (rafId) window.cancelAnimationFrame(rafId);
 
-        timeline?.scrollTrigger?.kill();
-        timeline?.kill();
+          timeline?.scrollTrigger?.kill();
+          timeline?.kill();
 
-        gsap.killTweensOf(elements);
-        gsap.killTweensOf(overlays);
+          gsap.killTweensOf(elements);
+          gsap.killTweensOf(overlays);
 
-        window.removeEventListener("resize", resize);
+          window.removeEventListener("resize", resize);
 
-        images.forEach((image) => {
-          if (image) releaseImage(image);
-        });
-      };
+          images.forEach((image) => {
+            if (image) releaseImage(image);
+          });
+        };
+        }
+      );
+
+      media.add("(max-width: 767px), (prefers-reduced-motion: reduce)", () => {
+        setLoading(false);
+      });
+
+      return () => media.revert();
     },
     { scope: containerRef }
   );
@@ -461,7 +467,7 @@ export default function CoffeeHero() {
       {/* Coffee animation */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 h-full w-full motion-reduce:hidden"
+        className="absolute inset-0 h-full w-full max-md:hidden motion-reduce:hidden"
         aria-hidden="true"
       />
 
@@ -475,7 +481,7 @@ export default function CoffeeHero() {
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 hidden bg-cover bg-center motion-reduce:block md:hidden"
+        className="absolute inset-0 block bg-cover bg-center md:hidden"
         style={{
           backgroundImage: `url(${FRAME_FOLDERS.mobile}/frame_0001.webp)`,
         }}

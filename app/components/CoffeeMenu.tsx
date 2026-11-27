@@ -75,10 +75,10 @@ const formatPrice = (price: number) =>
   `Rs. ${price.toLocaleString("en-PK")}`;
 
 const imageShapes = [
-  "right-[-12%] top-[9%] h-[46vh] w-[72vw] rounded-t-[48%] md:right-[5vw] md:top-[7vh] md:h-[74vh] md:w-[38vw] md:max-w-[620px]",
-  "right-[-16%] top-[11%] h-[44vh] w-[76vw] md:left-[6vw] md:right-auto md:top-[9vh] md:h-[72vh] md:w-[34vw] md:max-w-[560px]",
-  "right-[-10%] top-[10%] h-[44vh] w-[70vw] rounded-full md:left-1/2 md:right-auto md:top-1/2 md:h-[62vh] md:w-[62vh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-full",
-  "right-[-14%] top-[12%] h-[44vh] w-[72vw] rounded-tr-[45%] md:right-[7vw] md:top-[13vh] md:h-[68vh] md:w-[40vw] md:max-w-[640px] md:rounded-tr-[50%] md:rounded-bl-[36%]",
+  "relative inset-auto aspect-[4/3] w-full rounded-t-[2.5rem] md:absolute md:right-[5vw] md:top-[7vh] md:h-[74vh] md:w-[38vw] md:max-w-[620px] md:rounded-t-[48%]",
+  "relative inset-auto aspect-[4/3] w-full rounded-b-[2.5rem] md:absolute md:left-[6vw] md:right-auto md:top-[9vh] md:h-[72vh] md:w-[34vw] md:max-w-[560px]",
+  "relative inset-auto aspect-[4/3] w-full rounded-full md:absolute md:left-1/2 md:right-auto md:top-1/2 md:h-[62vh] md:w-[62vh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-full",
+  "relative inset-auto aspect-[4/3] w-full rounded-tr-[2.5rem] rounded-bl-[2.5rem] md:absolute md:right-[7vw] md:top-[13vh] md:h-[68vh] md:w-[40vw] md:max-w-[640px] md:rounded-tr-[50%] md:rounded-bl-[36%]",
 ];
 
 const copyShapes = [
@@ -96,7 +96,7 @@ function ShowcaseImage({
   className: string;
 }) {
   return (
-    <div className={`absolute overflow-hidden ${className}`}>
+    <div className={`overflow-hidden ${className}`}>
       <div className="coffee-menu-image-layer">
         <Image
           src={coffee.image}
@@ -286,12 +286,11 @@ export default function CoffeeMenu() {
 
       <div
         ref={viewportRef}
-        className="relative h-dvh w-full overflow-hidden"
+        className="relative h-auto w-full overflow-visible md:h-dvh md:overflow-hidden"
       >
         <div
           ref={trackRef}
-          data-lenis-prevent=""
-          aria-label="Coffee collection. Swipe or use arrow keys to browse."
+          aria-label="Coffee collection"
           tabIndex={0}
           className="coffee-menu-track focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c58b50]"
         >
@@ -304,7 +303,7 @@ export default function CoffeeMenu() {
             return (
               <article
                 key={coffee.name}
-                className="coffee-menu-panel relative flex h-dvh w-full shrink-0 flex-col overflow-hidden px-6 pb-10 pt-28 text-[var(--coffee-ink)] md:px-12 md:pb-14 md:pt-28 lg:px-20"
+                className="coffee-menu-panel relative flex min-h-[36rem] w-full shrink-0 flex-col overflow-hidden border-b border-white/10 px-6 pb-16 pt-24 text-[var(--coffee-ink)] last:border-b-0 md:h-dvh md:min-h-0 md:border-b-0 md:px-12 md:pb-14 md:pt-28 lg:px-20"
                 style={
                   {
                     "--panel-bg": coffee.background,
@@ -331,14 +330,14 @@ export default function CoffeeMenu() {
                   <span>Ember — Coffee</span>
                 </div>
 
-                <div className="relative flex flex-1 items-end md:block">
+                <div className="relative flex flex-1 flex-col md:block">
                   <ShowcaseImage
                     coffee={coffee}
                     className={imageShapes[index]}
                   />
 
                   <div
-                    className={`relative z-20 w-full ${copyShapes[index]}`}
+                    className={`relative z-20 w-full pt-8 md:pt-0 ${copyShapes[index]}`}
                   >
                     <p className="mb-4 text-[10px] uppercase tracking-[0.45em] text-[var(--coffee-accent)]">
                       {coffee.note}
@@ -390,7 +389,7 @@ export default function CoffeeMenu() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 hidden md:block"
         style={{ color: coffees[active].ink }}
       >
         <div className="mx-auto max-w-[1800px] px-6 pb-6 md:px-12 lg:px-20">

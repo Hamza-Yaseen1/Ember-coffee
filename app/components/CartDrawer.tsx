@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import { pauseScroll, resumeScroll } from "./SmoothScroll";
 import {
   ShoppingBag,
   X,
@@ -146,9 +147,11 @@ export default function CartDrawer() {
 
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    pauseScroll();
 
     return () => {
       document.body.style.overflow = previous;
+      resumeScroll();
     };
   }, [open]);
 

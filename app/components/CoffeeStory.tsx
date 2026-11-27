@@ -12,7 +12,7 @@ const chapters = [
   {
     name: "Origin",
     number: "01",
-    image: "/coffee-story/origin.png",
+    image: "/coffee-story/origin.webp",
     alt: "Coffee beans at the beginning of their journey",
     title: "It begins in the soil.",
     body: "Before there is a cup, there is a place. We trace every lot back to the hills where it grew, where shade, rain and altitude shape the character of the bean.",
@@ -22,7 +22,7 @@ const chapters = [
   {
     name: "Harvest",
     number: "02",
-    image: "/coffee-story/harvest.png",
+    image: "/coffee-story/harvest.webp",
     alt: "Freshly harvested coffee cherries",
     title: "Picked at their peak.",
     body: "Ripeness cannot be rushed. Cherries are selected by hand and processed with care, protecting the sweetness that later becomes caramel, fruit and cocoa.",
@@ -32,7 +32,7 @@ const chapters = [
   {
     name: "Roast",
     number: "03",
-    image: "/coffee-story/roast.png",
+    image: "/coffee-story/roast.webp",
     alt: "Coffee roasting over open heat",
     title: "Heat becomes flavor.",
     body: "Roasting is translation. We follow the sound, smell and color of each batch, stopping exactly where acidity, body and sweetness fall into balance.",
@@ -42,7 +42,7 @@ const chapters = [
   {
     name: "Brew",
     number: "04",
-    image: "/coffee-story/brew.png",
+    image: "/coffee-story/brew.webp",
     alt: "A freshly brewed cup of coffee",
     title: "The ember in your hands.",
     body: "Water meets coffee, and the long journey becomes a single moment. What remains is warmth, aroma and a reason to slow down before the first sip.",

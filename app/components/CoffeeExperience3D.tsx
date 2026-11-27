@@ -73,6 +73,20 @@ function getServerFalse() {
   return false;
 }
 
+function subscribeDesktopViewport(onStoreChange: () => void) {
+  const query = window.matchMedia("(min-width: 768px)");
+  query.addEventListener("change", onStoreChange);
+
+  return () => query.removeEventListener("change", onStoreChange);
+}
+
+function getIsDesktopViewport() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(min-width: 768px)").matches
+  );
+}
+
 type BoundaryProps = {
   children: ReactNode;
   onError: () => void;
@@ -111,6 +125,11 @@ export default function CoffeeExperience3D() {
   const supportsIntersectionObserver = useSyncExternalStore(
     noopSubscribe,
     getIntersectionObserverSupport,
+    getServerFalse
+  );
+  const isDesktopViewport = useSyncExternalStore(
+    subscribeDesktopViewport,
+    getIsDesktopViewport,
     getServerFalse
   );
   const [hasEnteredLoadRange, setHasEnteredLoadRange] = useState(false);
@@ -199,8 +218,10 @@ export default function CoffeeExperience3D() {
 
   const shouldLoad = !supportsIntersectionObserver || hasEnteredLoadRange;
   const isVisible = !supportsIntersectionObserver || isInViewport;
-  const showCanvas = webglSupported === true && shouldLoad && !hasError;
-  const isStaticFallback = webglSupported === false || hasError;
+  const showCanvas =
+    isDesktopViewport && webglSupported === true && shouldLoad && !hasError;
+  const isStaticFallback =
+    !isDesktopViewport || webglSupported === false || hasError;
   const isPreparing = !showCanvas && !isStaticFallback;
   const isLoadingCanvas = showCanvas && !isModelReady;
 

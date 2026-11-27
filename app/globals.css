@@ -24,8 +24,10 @@ body {
   overflow-x: clip;
 }
 
-canvas {
-  display: block;
+@layer base {
+  canvas {
+    display: block;
+  }
 }
 
 .coffee-3d-canvas canvas {
@@ -74,6 +76,21 @@ button {
   left: -8%;
   width: 116%;
   will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .coffee-menu-track {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .coffee-menu-panel {
+    flex: 0 0 auto;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
 }
 
 @media (min-width: 768px) {
