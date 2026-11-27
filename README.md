@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EMBER — Coffee Worth Slowing Down For
 
-## Getting Started
+EMBER is an immersive coffee shop website built as a single-page storefront. It combines editorial storytelling, a cinematic scroll experience, a coffee customization lab, and a local shopping bag with a demo checkout.
 
-First, run the development server:
+## About the site
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The site is designed around a warm, minimal identity: deep espresso tones, cream typography, copper accents, Playfair Display headlines, and Manrope body text. The desktop experience keeps the full cinematic motion design, while mobile uses lighter layouts and native scrolling for a faster, more comfortable experience.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Experience
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Hero:** A frame-based scroll animation on desktop; a lightweight static poster on mobile.
+- **Our Coffee:** A pinned horizontal showcase on desktop; premium stacked vertical cards on mobile.
+- **Build Your Coffee:** Choose coffee, cup size, strength, milk, and sweetness with live pricing, then add the drink to your bag.
+- **Our Story:** Four illustrated chapters tracing coffee from origin to cup.
+- **The Atelier:** An interactive 3D cup on desktop, with a static fallback on mobile or unsupported devices.
+- **Bag and checkout:** A localStorage-backed cart with quantity controls and a demo checkout that saves orders in the browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Performance approach
 
-## Learn More
+Mobile avoids scroll hijacking, pinned sections, the frame-sequence animation, and the 3D model. Lenis smooth scrolling is limited to desktop pointer devices, images are WebP, and the visual language is preserved through static fallbacks rather than heavy runtime work.
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP with ScrollTrigger, Lenis, and Three.js with React Three Fiber.

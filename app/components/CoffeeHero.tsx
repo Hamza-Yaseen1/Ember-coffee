@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
+import NextImage from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -50,6 +52,191 @@ function frameSrc(folder: string, index: number) {
   return `${folder}/frame_${String(index + 1).padStart(4, "0")}.webp`;
 }
 
+type MobileCoffee = {
+  name: string;
+  description: string;
+  price: number;
+  image: string;
+  note: string;
+};
+
+const mobileCoffees: MobileCoffee[] = [
+  {
+    name: "Espresso",
+    description:
+      "Intense, bold and beautifully simple. A short, dark pour with a lingering finish.",
+    price: 450,
+    image: "/coffee-builder/espresso.webp",
+    note: "The short pour",
+  },
+  {
+    name: "Latte",
+    description:
+      "Smooth espresso softened with steamed milk. Comfort, precision and a gentle sweetness.",
+    price: 650,
+    image: "/coffee-builder/latte.webp",
+    note: "The long pour",
+  },
+  {
+    name: "Cappuccino",
+    description:
+      "Velvety foam, rich espresso and a whisper of cocoa. Airy, balanced and unhurried.",
+    price: 600,
+    image: "/coffee-builder/cappuccino.webp",
+    note: "The airy pour",
+  },
+  {
+    name: "Mocha",
+    description:
+      "Deep chocolate folded into espresso and milk. Indulgent, warm and quietly decadent.",
+    price: 700,
+    image: "/coffee-builder/mocha.webp",
+    note: "The sweet pour",
+  },
+];
+
+function subscribeMobileViewport(onStoreChange: () => void) {
+  const query = window.matchMedia("(max-width: 767px)");
+
+  query.addEventListener("change", onStoreChange);
+
+  return () => query.removeEventListener("change", onStoreChange);
+}
+
+function getMobileViewport() {
+  return (
+    typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches
+  );
+}
+
+function getServerViewport() {
+  return false;
+}
+
+function MobileCoffeeHero() {
+  const [selected, setSelected] = useState(1);
+  const coffee = mobileCoffees[selected];
+
+  function customizeCoffee() {
+    window.dispatchEvent(
+      new CustomEvent<string>("ember:select-coffee", { detail: coffee.name })
+    );
+  }
+
+  return (
+    <div className="relative min-h-dvh w-full overflow-hidden bg-[#100a07] px-6 pb-8 pt-2 text-[#f5e9da]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 40%, rgba(197,139,80,0.18), transparent 58%)",
+        }}
+      />
+
+      <div className="relative z-10 pt-24">
+        <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.42em] text-[#c58b50]">
+          01 — The Ember Selection
+        </p>
+
+        <h1 className="font-serif text-[13vw] leading-[0.86] tracking-[-0.055em]">
+          Coffee,{" "}
+          <span className="block italic text-[#c58b50]">your way.</span>
+        </h1>
+      </div>
+
+      <div className="relative z-10 mx-auto mt-6 h-[28vh] min-h-[180px] max-h-[250px] w-full max-w-[330px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-8 bottom-2 h-8 rounded-[100%] bg-black/55 blur-xl"
+        />
+
+        <div
+          key={coffee.name}
+          className="ember-hero-enter absolute inset-0 overflow-hidden rounded-t-[42%]"
+        >
+          <div className="ember-hero-float absolute inset-0">
+            <NextImage
+              src={coffee.image}
+              alt={`${coffee.name} coffee from Ember`}
+              fill
+              sizes="(max-width: 767px) 92vw, 1px"
+              className="object-cover"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+        <span className="absolute right-0 top-0 font-serif text-2xl text-[#f5e9da]/35">
+          0{selected + 1}
+        </span>
+      </div>
+
+      <div
+        key={`${coffee.name}-copy`}
+        className="ember-hero-copy relative z-10 mt-6"
+      >
+        <p className="mb-3 text-[9px] uppercase tracking-[0.42em] text-[#c58b50]">
+          {coffee.note}
+        </p>
+
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-serif text-4xl leading-none tracking-tight">
+            {coffee.name}
+          </h2>
+
+          <p className="font-serif text-2xl text-[#c58b50]">
+            Rs. {coffee.price.toLocaleString("en-PK")}
+          </p>
+        </div>
+
+        <p className="mt-3 max-w-sm text-[11px] leading-relaxed text-[#f5e9da]/60">
+          {coffee.description}
+        </p>
+      </div>
+
+      <div
+        className="relative z-10 mt-6 grid grid-cols-4 border-t border-white/15 pt-4"
+        role="group"
+        aria-label="Choose a coffee"
+      >
+        {mobileCoffees.map((item, index) => (
+          <button
+            key={item.name}
+            type="button"
+            aria-pressed={selected === index}
+            onClick={() => setSelected(index)}
+            className={`flex flex-col items-center gap-1 px-1 py-2 text-center transition-colors duration-300 ${
+              selected === index ? "text-[#f5e9da]" : "text-[#f5e9da]/40"
+            }`}
+          >
+            <span className="font-serif text-sm">0{index + 1}</span>
+
+            <span className="text-[9px] uppercase tracking-[0.08em]">
+              {item.name}
+            </span>
+
+            <span
+              className={`mt-1 h-px w-6 transition-all duration-300 ${
+                selected === index ? "bg-[#c58b50]" : "bg-transparent"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+
+      <a
+        href="#coffee-builder"
+        onClick={customizeCoffee}
+        className="relative z-10 mt-5 flex min-h-12 w-full items-center justify-between rounded-full bg-[#c58b50] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#100a07] transition-colors duration-300 hover:bg-[#f5e9da]"
+      >
+        Customize Your Coffee
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
 export default function CoffeeHero() {
   const containerRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -61,6 +248,11 @@ export default function CoffeeHero() {
   const [loading, setLoading] = useState(true);
   const [loadProgress, setLoadProgress] = useState(0);
   const [error, setError] = useState(false);
+  const isMobile = useSyncExternalStore(
+    subscribeMobileViewport,
+    getMobileViewport,
+    getServerViewport
+  );
 
   useGSAP(
     () => {
@@ -455,16 +647,20 @@ export default function CoffeeHero() {
 
       return () => media.revert();
     },
-    { scope: containerRef }
+    { scope: containerRef, dependencies: [isMobile], revertOnUpdate: true }
   );
 
   return (
     <section
       id="experience"
       ref={containerRef}
-      className="relative h-dvh w-full overflow-hidden bg-[#100a07]"
+      className="relative min-h-dvh w-full overflow-hidden bg-[#100a07] md:h-dvh"
     >
-      {/* Coffee animation */}
+      {isMobile ? (
+        <MobileCoffeeHero />
+      ) : (
+        <>
+          {/* Coffee animation */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 h-full w-full max-md:hidden motion-reduce:hidden"
@@ -476,14 +672,6 @@ export default function CoffeeHero() {
         className="absolute inset-0 hidden bg-cover bg-center motion-reduce:block max-md:hidden"
         style={{
           backgroundImage: `url(${FRAME_FOLDERS.desktop}/frame_0001.webp)`,
-        }}
-      />
-
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 block bg-cover bg-center md:hidden"
-        style={{
-          backgroundImage: `url(${FRAME_FOLDERS.mobile}/frame_0001.webp)`,
         }}
       />
 
@@ -590,6 +778,8 @@ export default function CoffeeHero() {
             Try Again
           </button>
         </div>
+      )}
+        </>
       )}
     </section>
   );
